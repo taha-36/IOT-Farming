@@ -75,6 +75,18 @@ with DAG(
         )
         print("Data Loaded Successfully")
 
+    def cleanup():
+        """Run LoadData.py until it finishes execution"""
+        script_path = os.path.join(os.path.dirname(__file__), 'CleanupTemp.py')
+        script_dir = os.path.dirname(__file__)
+        result = subprocess.run(
+            ["python", script_path],
+            cwd=script_dir,
+            capture_output=True,
+            text=True
+        )
+        print("Cleaned Up Successfully")
+
     # Define tasks
     task_generate = PythonOperator(
         task_id='generate_data',
@@ -97,4 +109,9 @@ with DAG(
         python_callable=run_load
     )
 
-    task_generate >> task_extract >> task_transform >> task_load
+    cleanup_temp = PythonOperator(
+        task_id='cleanup',
+        python_callable=cleanup
+    )
+
+    cleanup_temp >> task_generate >> task_extract >> task_transform >> task_load

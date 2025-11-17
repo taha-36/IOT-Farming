@@ -31,8 +31,8 @@ def load_data():
         
 def load_to_server(blobName):
     blob_client = container_client.get_blob_client(blobName + ".csv")
-    if os.path.exists("temptrans/" + blobName + ".csv"):
-        df = pd.read_csv("temptrans/" + blobName + ".csv")
+    if os.path.exists("/opt/airflow/data/temptrans/" + blobName + ".csv"):
+        df = pd.read_csv("/opt/airflow/data/temptrans/" + blobName + ".csv")
         try:
             existing_data = blob_client.download_blob().readall().decode("utf-8")
             existing_df = pd.read_csv(StringIO(existing_data))

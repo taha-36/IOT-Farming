@@ -1,0 +1,2 @@
+region,crop_type,soil_moisture_%,soil_pH,temperature_C,rainfall_mm,humidity_%,sunlight_hours,irrigation_type,fertilizer_type,pesticide_usage_ml,sowing_date,harvest_date,total_days,yield_kg_per_hectare,latitude,longitude,NDVI_index,crop_disease_status
+North India,Rice,42.22,7.2,24.49,224.53,49.26,8.04,Drip,Organic,42.56,2/14/2024,5/27/2024,103,4057.0,12.821137,89.692255,0.37,
